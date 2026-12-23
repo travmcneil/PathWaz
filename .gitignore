@@ -12,7 +12,7 @@ venv/
 .env.*
 !.env.example
 !.env.*.example
-config.py
+# config.py
 
 # Test and coverage output
 .pytest_cache/

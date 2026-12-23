@@ -1,7 +1,14 @@
+from pathlib import Path
+
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+from sqlalchemy.engine import URL
 from sqlalchemy.orm import DeclarativeBase
 
-SQLALCHEMY_DATABASE_URL = "sqlite+aiosqlite:///./blog.db"
+DATABASE_PATH = Path(__file__).resolve().parent.parent / "blog.db"
+SQLALCHEMY_DATABASE_URL = URL.create(
+    "sqlite+aiosqlite",
+    database=str(DATABASE_PATH),
+)
 
 engine = create_async_engine(
     SQLALCHEMY_DATABASE_URL,
