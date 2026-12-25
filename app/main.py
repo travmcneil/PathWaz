@@ -154,6 +154,18 @@ async def account_page(request: Request):
         {"title": "Account"},
     )
 
+@app.get("/reset-password", include_in_schema=False)
+async def reset_password_page(request: Request):
+    response = templates.TemplateResponse(
+        request,
+        "reset_password.html",
+        {"title": "Reset Password"}
+    )
+    response.headers["Referrer-policy"] = "no-referrer"
+    return response
+
+
+    
 
 @app.exception_handler(StarletteHTTPException)
 async def general_http_exception_handler(request: Request, exception: StarletteHTTPException):
